@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hook Generator – MISA Formula V1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        .form-input {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            color: #d1d5db;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.5);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .history-item {
+            border-left: 3px solid #4ade80;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <!-- PHẦN 1: NHẬP DỮ LIỆU -->
+        <div class="w-full lg:w-1/2 p-6 lg:p-10 lg:overflow-y-auto">
+            <header class="mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold text-yellow-400 tracking-tight">Hook Generator</h1>
+                <p class="text-lg text-gray-400 mt-2">MISA Formula V1</p>
+                <p class="text-sm text-gray-500 mt-1">Công cụ giúp sáng tạo câu hook thu hút trong vài giây.</p>
+            </header>
+
+            <form id="hook-form" class="space-y-5">
+                <!-- Dòng 1: Cảm xúc & Chủ thể -->
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="emotion" class="block text-sm font-medium text-gray-300 mb-1">1. Cảm xúc chủ đạo</label>
+                        <select id="emotion" name="emotion" class="form-input w-full p-2 rounded-md">
+                            <option value="Awe">Awe/Inspiration (Ngưỡng mộ)</option>
+                            <option value="Humor">Humor (Hài hước)</option>
+                            <option value="Joy">Joy (Vui vẻ)</option>
+                            <option value="Outrage">Outrage (Phẫn nộ)</option>
+                            <option value="Shock">Shock (Bất ngờ)</option>
+                            <option value="Empathy">Empathy (Đồng cảm)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-1">2. Chủ thể</label>
+                        <input type="text" id="subject" name="subject" class="form-input w-full p-2 rounded-md" placeholder="VD: Một lập trình viên">
+                    </div>
+                </div>
+
+                <!-- Dòng 2: Hành động & Mục tiêu -->
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="action" class="block text-sm font-medium text-gray-300 mb-1">3. Hành động</label>
+                        <input type="text" id="action" name="action" class="form-input w-full p-2 rounded-md" placeholder="VD: đã tạo ra một app">
+                    </div>
+                    <div>
+                        <label for="objective" class="block text-sm font-medium text-gray-300 mb-1">4. Mục tiêu / Kết quả</label>
+                        <input type="text" id="objective" name="objective" class="form-input w-full p-2 rounded-md" placeholder="VD: giúp bạn học từ vựng">
+                    </div>
+                </div>
+                
+                <!-- Dòng 3: Tương phản, Bằng chứng, Thời gian -->
+                <div class="grid md:grid-cols-3 gap-5">
+                     <div>
+                        <label for="contrast" class="block text-sm font-medium text-gray-300 mb-1">5. Tương phản</label>
+                        <input type="text" id="contrast" name="contrast" class="form-input w-full p-2 rounded-md" placeholder="VD: dù không biết code">
+                    </div>
+                    <div>
+                        <label for="proof" class="block text-sm font-medium text-gray-300 mb-1">6. Bằng chứng</label>
+                        <input type="text" id="proof" name="proof" class="form-input w-full p-2 rounded-md" placeholder="VD: đạt 1 triệu tải">
+                    </div>
+                     <div>
+                        <label for="time" class="block text-sm font-medium text-gray-300 mb-1">7. Thời gian</label>
+                        <input type="text" id="time" name="time" class="form-input w-full p-2 rounded-md" placeholder="VD: chỉ trong 1 tuần">
+                    </div>
+                </div>
+
+                <!-- Dòng 4: Định dạng & Cấu trúc -->
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="hook-format" class="block text-sm font-medium text-gray-300 mb-1">8. Định dạng Hook</label>
+                        <select id="hook-format" name="hook-format" class="form-input w-full p-2 rounded-md">
+                            <option>Secret Reveal</option>
+                            <option>Case Study</option>
+                            <option>Comparison</option>
+                            <option>Question</option>
+                            <option>Education</option>
+                            <option>List</option>
+                            <option>Contrarian</option>
+                            <option>Personal Experience</option>
+                            <option>Problem</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="story-structure" class="block text-sm font-medium text-gray-300 mb-1">9. Cấu trúc kể chuyện</label>
+                        <select id="story-structure" name="story-structure" class="form-input w-full p-2 rounded-md">
+                            <option>Breakdown</option>
+                            <option>Newscaster</option>
+                            <option>Case Study Explainer</option>
+                            <option>Listical</option>
+                            <option>Problem Solver</option>
+                            <option>Tutorial</option>
+                            <option>Personal Story</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nút bấm -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                    <button type="submit" class="w-full sm:w-auto flex-1 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition-transform duration-200 transform hover:scale-105 shadow-lg">
+                        ✨ TẠO CÂU HOOK
+                    </button>
+                    <button type="button" id="random-example" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-transform duration-200 transform hover:scale-105 shadow-lg">
+                        Gợi ý ngẫu nhiên
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Lịch sử -->
+            <div id="history-section" class="mt-12 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-300">Lịch sử đã tạo</h2>
+                    <button id="clear-history" class="text-sm text-red-400 hover:text-red-500 transition">Xóa tất cả</button>
+                </div>
+                <div id="history-container" class="space-y-4 max-h-64 overflow-y-auto pr-2">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PHẦN 2: KẾT QUẢ XUẤT RA -->
+        <div class="w-full lg:w-1/2 p-6 lg:p-10 bg-gray-950 flex items-center justify-center">
+            <div id="result-placeholder" class="text-center text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                <p class="mt-4 text-lg">Kết quả của bạn sẽ xuất hiện ở đây...</p>
+                <p class="text-sm">Hãy điền thông tin và nhấn nút tạo hook.</p>
+            </div>
+            <div id="result-container" class="hidden w-full max-w-2xl space-y-6">
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl border border-gray-700 relative">
+                    <p id="generated-hook" class="text-2xl md:text-3xl font-semibold leading-normal text-yellow-300"></p>
+                    <button id="copy-hook" class="absolute top-4 right-4 bg-gray-700 hover:bg-green-600 text-gray-300 hover:text-white p-2 rounded-full transition-all duration-200" title="Copy hook">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="result-emotion" class="text-sm font-medium px-3 py-1 rounded-full"></span>
+                    <span id="result-format" class="text-sm font-medium px-3 py-1 rounded-full"></span>
+                    <span id="result-structure" class="text-xs font-medium px-3 py-1 rounded-full bg-gray-700 text-gray-300"></span>
+                </div>
+
+                <div class="bg-gray-800/50 p-5 rounded-lg border border-dashed border-gray-700">
+                    <h3 class="font-bold text-green-400 mb-2">💡 Gợi ý Tone & Voice</h3>
+                    <p id="tone-suggestion" class="text-gray-300"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const form = document.getElementById('hook-form');
+            const resultContainer = document.getElementById('result-container');
+            const resultPlaceholder = document.getElementById('result-placeholder');
+            const generatedHook = document.getElementById('generated-hook');
+            const copyButton = document.getElementById('copy-hook');
+            const resultEmotion = document.getElementById('result-emotion');
+            const resultFormat = document.getElementById('result-format');
+            const resultStructure = document.getElementById('result-structure');
+            const toneSuggestion = document.getElementById('tone-suggestion');
+            const randomButton = document.getElementById('random-example');
+            const historySection = document.getElementById('history-section');
+            const historyContainer = document.getElementById('history-container');
+            const clearHistoryBtn = document.getElementById('clear-history');
+
+            // Data
+            const emotionData = {
+                'Awe': { emoji: '🤩', tone: 'Truyền cảm hứng, nhấn mạnh sự thay đổi, sử dụng từ ngữ vĩ đại.', color: 'bg-purple-500 text-white' },
+                'Humor': { emoji: '😂', tone: 'Dí dỏm, tự nhiên, gần gũi, có thể dùng lối nói lóng hoặc so sánh bất ngờ.', color: 'bg-orange-500 text-white' },
+                'Joy': { emoji: '😊', tone: 'Viết tone vui tươi, tích cực, khích lệ, tập trung vào lợi ích và niềm vui.', color: 'bg-yellow-400 text-gray-900' },
+                'Outrage': { emoji: '😠', tone: 'Tone cảnh báo, dùng động từ mạnh, chỉ ra sự bất công hoặc vấn đề cấp bách.', color: 'bg-red-600 text-white' },
+                'Shock': { emoji: '🤯', tone: 'Ngắn gọn, gây tò mò, mở đầu bằng một sự thật nghịch lý hoặc gây sốc.', color: 'bg-sky-500 text-white' },
+                'Empathy': { emoji: '❤️', tone: 'Mềm mại, chạm đến cảm xúc, thể hiện sự thấu hiểu và chia sẻ.', color: 'bg-pink-500 text-white' }
+            };
+            
+            const randomExamples = [
+                { emotion: 'Awe', subject: 'Một cô gái 22 tuổi', action: 'đã tự xây một ngôi nhà', objective: 'chỉ từ vật liệu tái chế', contrast: 'dù chưa từng học về xây dựng', proof: 'tiết kiệm 500 triệu', time: 'trong 6 tháng', format: 'Personal Experience', structure: 'Personal Story' },
+                { emotion: 'Shock', subject: '99% người dùng', action: 'đang mắc sai lầm nghiêm trọng', objective: 'khi sạc điện thoại', contrast: 'mà không hề hay biết', proof: 'pin chai sau 3 tháng', time: 'mỗi ngày', format: 'Contrarian', structure: 'Problem Solver' },
+                { emotion: 'Humor', subject: 'Sếp của tôi', action: 'đã yêu cầu tôi làm slide', objective: 'đẹp như "bức tranh Mona Lisa"', contrast: 'nhưng chỉ cho 5 phút', proof: 'và đây là kết quả', time: 'ngay lập tức', format: 'Problem', structure: 'Breakdown' },
+                { emotion: 'Outrage', subject: 'Thủ thuật marketing "bẩn"', action: 'đang lén lút lấy tiền của bạn', objective: 'mà bạn không nhận ra', contrast: 'ngay cả trên các sàn TMĐT lớn', proof: 'mất 2 triệu/tháng', time: 'hàng ngày', format: 'Secret Reveal', structure: 'Newscaster' },
+                 { emotion: 'Joy', subject: 'Công thức "detox" đơn giản', action: 'giúp tôi giảm 5kg', objective: 'và có làn da sáng mịn', contrast: 'mà không cần ăn kiêng khổ sở', proof: 'đã được 1000 người thử', time: 'chỉ sau 2 tuần', format: 'Case Study', structure: 'Tutorial' }
+            ];
+
+            // Load history from localStorage
+            let history = JSON.parse(localStorage.getItem('hookHistory')) || [];
+
+            const renderHistory = () => {
+                if (history.length > 0) {
+                    historySection.classList.remove('hidden');
+                    historyContainer.innerHTML = '';
+                    history.slice().reverse().forEach(item => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item bg-gray-800 p-3 rounded-md cursor-pointer hover:bg-gray-700 transition';
+                        historyItem.innerHTML = `<p class="text-sm text-gray-300 truncate">${item.hook}</p><p class="text-xs text-gray-500">${item.emotion} / ${item.format}</p>`;
+                        historyItem.addEventListener('click', () => {
+                            populateForm(item.inputs);
+                            generateAndDisplayHook(item.inputs);
+                        });
+                        historyContainer.appendChild(historyItem);
+                    });
+                } else {
+                    historySection.classList.add('hidden');
+                }
+            };
+            
+            const saveToHistory = (hook, inputs) => {
+                const historyItem = { hook, inputs, emotion: inputs.emotion, format: inputs.format, timestamp: new Date().getTime() };
+                history.push(historyItem);
+                // Keep history to a reasonable size, e.g., 20 items
+                if (history.length > 20) {
+                    history.shift();
+                }
+                localStorage.setItem('hookHistory', JSON.stringify(history));
+                renderHistory();
+            };
+
+            const generateAndDisplayHook = (inputs) => {
+                const { emotion, subject, action, objective, contrast, proof, time, format, structure } = inputs;
+
+                // Build the hook string, only including parts that have content
+                let hookParts = ['👉', subject, action, objective];
+                let postParts = [];
+                if (contrast) postParts.push(contrast);
+                if (proof) postParts.push(`(${proof})`);
+                if (time) postParts.push(time);
+                
+                if (postParts.length > 0) {
+                    hookParts.push('—', ...postParts);
+                }
+
+                const finalHook = hookParts.filter(Boolean).join(' ').trim() + ".";
+                
+                generatedHook.textContent = finalHook;
+
+                const emotionInfo = emotionData[emotion];
+                if (emotionInfo) {
+                    resultEmotion.textContent = `${emotionInfo.emoji} ${emotion}`;
+                    resultEmotion.className = `text-sm font-medium px-3 py-1 rounded-full ${emotionInfo.color}`;
+                    toneSuggestion.textContent = emotionInfo.tone;
+                }
+
+                resultFormat.textContent = format;
+                resultFormat.className = 'text-sm font-medium px-3 py-1 rounded-full bg-green-600 text-white';
+                resultStructure.textContent = structure;
+
+                resultPlaceholder.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                resultContainer.classList.add('fade-in');
+
+                return finalHook;
+            };
+
+            const populateForm = (data) => {
+                form.elements.emotion.value = data.emotion;
+                form.elements.subject.value = data.subject;
+                form.elements.action.value = data.action;
+                form.elements.objective.value = data.objective;
+                form.elements.contrast.value = data.contrast;
+                form.elements.proof.value = data.proof;
+                form.elements.time.value = data.time;
+                form.elements['hook-format'].value = data.format;
+                form.elements['story-structure'].value = data.structure;
+            };
+
+            // Event Listeners
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const inputs = {
+                    emotion: formData.get('emotion'),
+                    subject: formData.get('subject'),
+                    action: formData.get('action'),
+                    objective: formData.get('objective'),
+                    contrast: formData.get('contrast'),
+                    proof: formData.get('proof'),
+                    time: formData.get('time'),
+                    format: formData.get('hook-format'),
+                    structure: formData.get('story-structure'),
+                };
+                
+                const finalHook = generateAndDisplayHook(inputs);
+                saveToHistory(finalHook, inputs);
+            });
+
+            copyButton.addEventListener('click', () => {
+                const textToCopy = generatedHook.textContent;
+                
+                // A reliable way to copy to clipboard that works in most environments
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                textArea.style.position = "fixed"; // prevent scrolling to bottom
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    copyButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+                    copyButton.title = "Đã sao chép!";
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                    copyButton.title = "Lỗi sao chép";
+                }
+                document.body.removeChild(textArea);
+
+                setTimeout(() => {
+                    copyButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`;
+                    copyButton.title = "Copy hook";
+                }, 2000);
+            });
+            
+            randomButton.addEventListener('click', () => {
+                const randomExample = randomExamples[Math.floor(Math.random() * randomExamples.length)];
+                populateForm(randomExample);
+                const finalHook = generateAndDisplayHook(randomExample);
+                saveToHistory(finalHook, randomExample);
+            });
+
+            clearHistoryBtn.addEventListener('click', () => {
+                if (confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử không?')) {
+                    history = [];
+                    localStorage.removeItem('hookHistory');
+                    renderHistory();
+                }
+            });
+
+            // Initial render
+            renderHistory();
+        });
+    </script>
+
+</body>
+</html>
